@@ -145,18 +145,6 @@ renderAnimatedNyanRunway(painter, {
 
 Returns a string of reserved spaces, or `undefined` when bitmap rendering is unavailable. It also updates the painter target, so call it during footer `render()`.
 
-### `renderNyanRunway(options)`
-
-Legacy static renderer. It embeds the Kitty image in the returned string and may flicker in Pi's differential renderer. Prefer `createNyanRunwayPainter()`.
-
-### `supportsNyanRunway()`
-
-Returns `true` when the current terminal advertises Kitty graphics support.
-
-### `getNyanDebugInfo()`
-
-Returns image protocol and asset availability details for debug commands.
-
 ## Credits and license
 
 This package includes XPM artwork from [TeMPOraL/nyan-mode](https://github.com/TeMPOraL/nyan-mode), licensed under GPL-3.0-or-later.
