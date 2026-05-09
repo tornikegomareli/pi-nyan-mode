@@ -6,7 +6,7 @@ Nyan Mode for [Pi](https://pi.dev), an animated bitmap Nyan Cat context runway f
 
 ## What it does
 
-Classic Emacs Nyan Mode but in Pi, In Emacs nyan uses the mode-line as an analog position indicator:
+Classic [Emacs Nyan Mode](https://github.com/TeMPOraL/nyan-mode) but in Pi, In Emacs nyan uses the mode-line as an analog position indicator:
 
 ```text
 buffer start ───────────────> buffer end
