@@ -1,21 +1,19 @@
 # pi-nyan-mode
 
-Nyan Mode for [Pi](https://pi.dev): an animated bitmap Nyan Cat context runway for custom statuslines and footers.
+Nyan Mode for [Pi](https://pi.dev), an animated bitmap Nyan Cat context runway for custom footers.
 
-![Screenshot placeholder](docs/screenshot-placeholder.svg)
-
-Replace the placeholder above with a real screenshot of your Pi statusline before publishing.
+<img width="800" height="63" alt="CleanShot 2026-05-09 at 13 07 06" src="https://github.com/user-attachments/assets/961fcac3-7c0a-4636-90c9-68c9b94c3de8" />
 
 ## What it does
 
-Classic Emacs Nyan Mode uses the mode-line as an analog position indicator:
+Classic Emacs Nyan Mode but in Pi, In Emacs nyan uses the mode-line as an analog position indicator:
 
 ```text
 buffer start ───────────────> buffer end
 point 0%                       point 100%
 ```
 
-Pi does not have a single buffer point, so this package maps the same idea to the agent-native axis that matters most:
+Pi does not have a single buffer point, so this package maps the same idea to the agent-native axis that matters
 
 ```text
 empty context ───────────────> full context / compaction
@@ -24,43 +22,22 @@ empty context ───────────────> full context / comp
 
 The Nyan Cat moves left to right as the active model context fills. After compaction or a new session, it returns toward the left.
 
-## Features
-
 - Smooth animated bitmap Nyan Cat using Kitty graphics.
 - Original XPM art and frames from `TeMPOraL/nyan-mode`.
 - Imperative painter API that avoids Pi footer rerender flicker/ghosting.
 - Drop-in Pi footer extension for immediate use.
 - Reusable `createNyanRunwayPainter()` helper for custom statuslines.
-- No text fallback: if the terminal cannot render bitmap images, Nyan is skipped and your normal statusline can render.
 
 ## Terminal support
 
-This package currently targets terminals that expose the Kitty graphics protocol:
-
-- Ghostty
-- Kitty
-- WezTerm
+This package currently targets terminals that expose the Kitty graphics protocol
 
 Pi disables image protocols inside `tmux`/`screen` by default because passthrough is unreliable. If `/nyan debug` reports `imageProtocol=none`, run Pi directly in Ghostty/Kitty/WezTerm or configure image passthrough yourself.
 
 ## Install
 
-From a git repository:
-
 ```bash
-pi install git:github.com/YOUR_USERNAME/pi-nyan-mode
-```
-
-From a local checkout while developing:
-
-```bash
-pi install /Users/YOU/Development/pi-nyan-mode
-```
-
-Or test for one run only:
-
-```bash
-pi -e /Users/YOU/Development/pi-nyan-mode
+pi install git:github.com/tornikegomareli/pi-nyan-mode
 ```
 
 ## Drop-in footer
@@ -79,7 +56,7 @@ Commands:
 
 ## Use inside your own statusline
 
-Pi only has one active footer. If you already have a custom statusline, do not load the drop-in footer. Instead, use the animated painter from your own extension.
+Pi only has one active footer. If you already have a custom footer, do not load the drop-in footer. Instead, use the animated painter from your own extension.
 
 Example:
 
@@ -131,7 +108,7 @@ If you want to install the package but not load its drop-in footer, filter exten
 {
   "packages": [
     {
-      "source": "git:github.com/YOUR_USERNAME/pi-nyan-mode",
+      "source": "git:github.com/tornikegomareli/pi-nyan-mode",
       "extensions": []
     }
   ]
@@ -179,26 +156,6 @@ Returns `true` when the current terminal advertises Kitty graphics support.
 ### `getNyanDebugInfo()`
 
 Returns image protocol and asset availability details for debug commands.
-
-## Development
-
-Local smoke test:
-
-```bash
-pi -e /Users/YOU/Development/pi-nyan-mode
-```
-
-Then run:
-
-```text
-/nyan debug
-```
-
-Expected in Ghostty/Kitty/WezTerm:
-
-```text
-imageProtocol=kitty assets=true
-```
 
 ## Credits and license
 
